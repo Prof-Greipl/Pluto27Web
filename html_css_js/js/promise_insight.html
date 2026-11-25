@@ -1,0 +1,22 @@
+<head>
+
+</head>
+<body>
+    <script>
+        console.log("A")
+        promise = new Promise( (resolve, reject) => {
+            setTimeout( () => {
+                            console.log("Im Promise...")
+                            reject("Automat kaputt.")
+                        }, 3000)
+                        
+            })
+    
+        console.log(promise)
+        console.log("C")
+        setTimeout( () => {
+                        console.log(promise)
+                    }, 5000)
+        console.log("D")    
+    </script>
+</body>

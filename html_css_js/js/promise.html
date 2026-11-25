@@ -1,0 +1,20 @@
+<head>
+
+</head>
+<body>
+    <script>
+        console.log("A")
+        promise = new Promise( (resolve, reject) => {
+            setTimeout( () => {
+                            resolve("B")
+                        }, 3000)            
+        })
+        .then( (value) => {
+            console.log("Resolved : ", value)
+        })
+        .catch( (value) => {
+            console.log("Rejected : ", value)
+        })
+        console.log("C")   
+    </script>
+</body>

@@ -52,16 +52,18 @@
     <div id="mainArea" class="screen container">
         <h1>Chats</h1>
         <div class="input-group">
-            <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon"
+            <input type="text" class="form-control" placeholder="" 
+                id="main_area_input_post"
+                aria-label="Example text with button addon"
                 aria-describedby="button-addon">
-            <button class="btn-outline theme-secondary input-group-btn" type="button" id="button-addon">
+            <button class="btn-outline theme-secondary input-group-btn" 
+                type="button" id="main_area_button_send">
                 Send
             </button>
         </div>
 
         <ul class="list-group mt-3" id="main_area_post_list" ></ul>
-        <button id="area_main_test" type="button" class="btn btn-primary mt-5">Add Chat (Test)
-        </button>
+
     </div>
 
     <div id="signInArea" class="screen container">
@@ -98,12 +100,21 @@
         </li>
     </template>
     <script>
-        document.getElementById("area_main_test")
+        document.getElementById("main_area_button_send")
             .addEventListener("click", () => {
+                // Read text from input element
+                let my_text = document.getElementById("main_area_input_post").value
+                // Check if my_text is empty. Is so: return
+                if (my_text==""){
+                    display_dialog("Post Message", "Message is empty. Not sent.")
+                    return;
+                }
+                
                 let li = document.getElementById("main_area_template").content.cloneNode(true)
                 li.getElementById("post_view_line1").textContent = new Date()
-                li.getElementById("post_view_line2").textContent = new Date()
+                li.getElementById("post_view_line2").textContent = my_text
                 document.getElementById("main_area_post_list").appendChild(li)
+                document.getElementById("main_area_input_post").value = ""
             })
 
         function display_dialog(title, body) {

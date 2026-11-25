@@ -37,8 +37,6 @@ Einführung
 - Hashes
 
 
-
-
 # Teil B (Pluto27Web)
 
 ## 03.11.2026
@@ -54,5 +52,9 @@ Einführung
 - Template für Posts
 - UI für MainArea und ManageAccount
 - Dialog
+
+## 24.11.2026
+- Update MainArea
+- Promises
 
 

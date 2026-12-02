@@ -1,0 +1,10 @@
+<!-- es5.html -->
+<html>
+<body>
+  <script type="module">
+    import { delay } from "./delay.js"
+    let x = 1 // Zeigen, dass Vars im "strict"-modus deklariert werden müssen
+    delay(2000).then(() => console.log("Two seconds have passed"))  
+  </script>
+</body>
+</html>

@@ -57,4 +57,8 @@ Einführung
 - Update MainArea
 - Promises
 
+## 01.12.2026
+- Ecmascript und Module
+- Firestore
+
 

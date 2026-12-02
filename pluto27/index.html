@@ -99,7 +99,7 @@
             <div id="post_view_line2">Zeile 2</div>
         </li>
     </template>
-    <script>
+    <script type="module">
         document.getElementById("main_area_button_send")
             .addEventListener("click", () => {
                 // Read text from input element
@@ -132,12 +132,12 @@
             }
 
             // Alte Area unsichtbar machen
-            elements = document.querySelectorAll('.sichtbar')
+            let elements = document.querySelectorAll('.sichtbar')
             elements.forEach(element => {
                 element.classList.remove('sichtbar')
             });
             // Neue Area anzeigen.
-            activeScreen = document.querySelector(hash)
+            let activeScreen = document.querySelector(hash)
             if (activeScreen) {
                 activeScreen.classList.add("sichtbar")
             }

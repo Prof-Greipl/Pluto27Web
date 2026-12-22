@@ -61,5 +61,13 @@ Einführung
 - Ecmascript und Module
 - Firestore
 
-## 07.12.2026
+## 08.12.2026
 -  Added Firebase Project
+
+## 15.12.2026
+-  Implemented SignIn, SignOut, ManageAccount
+-  onAuthStateChanged 
+
+## 22.12.2026
+-  Writing to Firestore
+-  Reading from Firestore

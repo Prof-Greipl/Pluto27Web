@@ -19,79 +19,86 @@
 </head>
 
 <body>
-    <nav class="navbar sm:navbar-expand bg-1 fg-2">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#mainArea">Pluto27Web</a>
-            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" aria-hidden="true"></span>
-            </button>
-            <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
-                <div class="drawer-header">
-                    <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                </div>
-                <div class="drawer-body">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#mainArea">Main</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="#signInArea">Sign In</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="#manageAccountArea">Manage Account</a>
-                        </li>
-                    </ul>
-                </div>
-            </dialog>
+    <div id="loading">Your app is loading</div>
+    <div id="webapp" style="display:none">
+        <nav class="navbar sm:navbar-expand bg-1 fg-2">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#mainArea">Pluto27Web</a>
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
+                <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+                    <div class="drawer-header">
+                        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                    </div>
+                    <div class="drawer-body">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#mainArea" id="nav_main">Main</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#signInArea" id="nav_sign_in">Sign In</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#manageAccountArea" id="nav_manage_account">Manage
+                                    Account</a>
+                            </li>
+                        </ul>
+                    </div>
+                </dialog>
+            </div>
+        </nav>
+        <div id="mainArea" class="screen container">
+            <h1>Chats</h1>
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="" id="main_area_input_post"
+                    aria-label="Example text with button addon" aria-describedby="button-addon" />
+                <button class="btn-outline theme-secondary input-group-btn" type="button" id="main_area_button_send">
+                    Send
+                </button>
+            </div>
+
+            <ul class="list-group mt-3" id="main_area_post_list"></ul>
         </div>
-    </nav>
-    <div id="mainArea" class="screen container">
-        <h1>Chats</h1>
-        <div class="input-group">
-            <input type="text" class="form-control" placeholder="" id="main_area_input_post"
-                aria-label="Example text with button addon" aria-describedby="button-addon" />
-            <button class="btn-outline theme-secondary input-group-btn" type="button" id="main_area_button_send">
-                Send
-            </button>
-        </div>
 
-        <ul class="list-group mt-3" id="main_area_post_list"></ul>
-    </div>
+        <div id="signInArea" class="screen container">
+            <h1>SignIn</h1>
+            <input id="si_email" type="email" class="form-control mt-5" placeholder="E-Mail" />
 
-    <div id="signInArea" class="screen container">
-        <h1>SignIn</h1>
-        <input id="si_email" type="email" class="form-control mt-5" placeholder="E-Mail" />
+            <input id="si_password" type="password" class="form-control mt-5" placeholder="Password" />
 
-        <input id="si_password" type="password" class="form-control mt-5" placeholder="Password" />
-
-        <button id="si_bu_sign_in" type="button" class="btn btn-primary mt-5">
-            Sign In</button><br />
-        <button id="si_bu_reset_password" type="button" class="btn btn-secondary mt-5">
-            Reset Password
-        </button>
-    </div>
-
-    <div id="manageAccountArea" class="screen container">
-        <h1>Manage Account</h1>
-    </div>
-
-    <dialog class="dialog" id="my_dialog">
-        <div class="dialog-header">
-            <h1 class="dialog-title" id="dia_title">Dialog title</h1>
-            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-        </div>
-        <div class="dialog-body">
-            <p id="dia_body">...</p>
-        </div>
-        <div class="dialog-footer">
-            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">
-                Close
+            <button id="si_bu_sign_in" type="button" class="btn btn-primary mt-5">
+                Sign In</button><br />
+            <button id="si_bu_reset_password" type="button" class="btn btn-secondary mt-5">
+                Reset Password
             </button>
         </div>
-    </dialog>
 
+        <div id="manageAccountArea" class="screen container">
+            <h1>Manage Account</h1>
+            <button id="ma_bu_sign_out" type="button" class="btn btn-primary mt-5">
+                Sign Out</button>
+
+        </div>
+
+        <dialog class="dialog" id="my_dialog">
+            <div class="dialog-header">
+                <h1 class="dialog-title" id="dia_title">Dialog title</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+                <p id="dia_body">...</p>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">
+                    Close
+                </button>
+            </div>
+        </dialog>
+    </div>
     <template id="main_area_template">
         <li class="list-group-item">
             <div id="post_view_line1" class="fw-bold">Zeile 1</div>
@@ -100,11 +107,31 @@
     </template>
     <script type="module">
         // Import the functions you need from the SDKs you need
-        import { initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'
+
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+        } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'
+
+        // Check
+        // firebase.google.com/docs/reference/js/firestore
+        // firebase.google.com/docs/firestore/quickstart
+        import {
+            getFirestore,
+            addDoc,
+            collection,
+            serverTimestamp,
+            query,
+            orderBy,
+            limit,
+            onSnapshot
+        } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'
 
         // TODO: Add SDKs for Firebase products that you want to use
         // https://firebase.google.com/docs/web/setup#available-libraries
-
         // Your web app's Firebase configuration
         // For Firebase JS SDK v7.20.0 and later, measurementId is optional
         const firebaseConfig = {
@@ -119,11 +146,105 @@
 
         // Initialize Firebase
         const app = initializeApp(firebaseConfig);
+        const mAuth = getAuth(app)
+        const mDB = getFirestore(app)
         console.log("Firebase initialized.")
+
+        onAuthStateChanged(mAuth, (user) => {
+            document.getElementById("loading").style.display="none"
+            document.getElementById("webapp").style.display="block"
+            if (user != null) {
+                console.log("onAuthStateChanged :" + user.email)
+                showScreen("#mainArea")
+                document.getElementById("nav_manage_account").innerHTML = user.email
+                document.getElementById("nav_manage_account").style.display = "block"
+                document.getElementById("nav_sign_in").style.display = "none"
+            
+                const mQuery = query(
+                    collection( mDB, "posts"),
+                    orderBy("createdAt", "desc"),
+                    limit(5)
+                )
+                
+                const mListener = onSnapshot( mQuery, (querySnapshot) =>{
+                    console.log("Firstore did send a snapshot : ")
+                    document.getElementById("main_area_post_list").innerHTML=""
+                    querySnapshot.forEach( (doc) => {
+                        console.log(
+                            "Body :", doc.get("body"), 
+                            " ID = ", doc.id)
+                        
+                        let mDate
+                        if (doc.get("createdAt") == null){
+                            console.log("Post date was null. Used locale date")
+                            mDate = new Date() 
+                        }
+                        else {
+                            mDate = doc.get("createdAt").toDate()
+                        }
+                        let li = document
+                            .getElementById("main_area_template")
+                            .content
+                            .cloneNode(true)
+                        li.getElementById("post_view_line1").textContent = doc.get("title")
+                        li.getElementById("post_view_line2").textContent = doc.get("body")
+                            + " (" +  mDate + ")"
+
+                        document.getElementById("main_area_post_list")
+                            .appendChild(li)
+                    })
+                    
+
+                })
+            }
+            else {
+                console.log("onAuthStateChanged : No user.")
+                document.getElementById("nav_manage_account").style.display = "none"
+                document.getElementById("nav_sign_in").style.display = "block"
+                showScreen("#signInArea")
+            }
+        })
+
+        document
+            .getElementById("ma_bu_sign_out")
+            .addEventListener("click", () => {
+                signOut(mAuth)
+                    .then(() => {
+                        display_dialog("Sign Out", "You are signed out.")
+                        console.log("Your are signed out.")
+                    })
+                    .catch((error) => {
+                        console.log("Fehler beim Abmelden : ", error.message)
+                    })
+            })
+
+        document
+            .getElementById("si_bu_sign_in")
+            .addEventListener("click", () => {
+                let email = document.getElementById("si_email").value
+                let password = document.getElementById("si_password").value
+                // Validierung - Homework / Exercise...
+                signInWithEmailAndPassword(mAuth, email, password)
+                    .then((userCredential) => {
+                        display_dialog("Sign In", "Your are sigend in as " + userCredential.user.email);
+                        console.log("Sign in successful.")
+                    })
+                    .catch((error) => {
+                        display_dialog("Sign In", "Sign in failed: " + error.message);
+                        console.log("Sign in failed.")
+                    })
+            })
+
         document
             .getElementById("main_area_button_send")
             .addEventListener("click", () => {
-                // Read text from input element
+                console.log("Writing to FS")
+                let user = mAuth.currentUser;
+                if (user == null){
+                    console.log("No user")
+                    return
+                } 
+
                 let my_text = document.getElementById("main_area_input_post").value;
                 // Check if my_text is empty. Is so: return
                 if (my_text == "") {
@@ -131,12 +252,20 @@
                     return;
                 }
 
-                let li = document
-                    .getElementById("main_area_template")
-                    .content.cloneNode(true);
-                li.getElementById("post_view_line1").textContent = new Date();
-                li.getElementById("post_view_line2").textContent = my_text;
-                document.getElementById("main_area_post_list").appendChild(li);
+                addDoc( collection( mDB, "posts"), 
+                    {
+                        body : my_text,
+                        createdAt: serverTimestamp(),
+                        email: user.email,
+                        title:"WEBAPP"
+                    })
+                .then( (docRef) => {
+                    console.log("Written to :", docRef.id)
+                })
+                .catch((error) => {
+                    console.log("Writing to firestore failed :", error.message)
+                })
+                
                 document.getElementById("main_area_input_post").value = "";
             });
 
@@ -147,13 +276,6 @@
         }
 
         function showScreen(hash) {
-            // Open Modal if page not implemented - remove later
-            if (hash == "#manageAccountArea") {
-                display_dialog("Info", "Not yet implemented");
-                location.hash = "#mainArea";
-                return;
-            }
-
             // Alte Area unsichtbar machen
             let elements = document.querySelectorAll(".sichtbar");
             elements.forEach((element) => {
@@ -176,6 +298,9 @@
             location.hash = "#mainArea";
             showScreen("#mainArea");
         });
+
+        document.getElementById("si_email").value = "fhgreipl@gmail.com"
+        document.getElementById("si_password").value = "123456"
     </script>
 </body>
 
